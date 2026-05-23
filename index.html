@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingsman - Fine Tailoring & Luxury</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SECCIÓN 1: TIENDA DE ROPA (FACHADA COMPLETA) -->
+    <div id="tienda-seccion" class="pantalla">
+        <header class="tienda-header">
+            <h1>KINGSMAN</h1>
+            <p class="subtitle">Manners Maketh Man</p>
+        </header>
+
+        <main class="catalogo-container">
+            <!-- PRODUCTO 1: TRAJE -->
+            <div class="producto-card">
+                <div class="producto-imagen">🧥</div>
+                <h2>Traje de Sastrería Bespoke</h2>
+                <p class="precio">$2,450.00 USD</p>
+                <p class="descripcion">Corte británico clásico de dos piezas, lana merino tejida a mano.</p>
+                <div class="selector-talla">
+                    <label>Talla:</label>
+                    <select id="talla-traje"><option>38R</option><option>40R</option><option>42R</option></select>
+                </div>
+                <button class="btn-tienda btn-pedido-comun" data-producto="Traje Bespoke">Hacer pedido</button>
+            </div>
+
+            <!-- PRODUCTO 2: CAMISA -->
+            <div class="producto-card">
+                <div class="producto-imagen">👔</div>
+                <h2>Camisa Real Oxford</h2>
+                <p class="precio">$220.00 USD</p>
+                <p class="descripcion">Algodón egipcio de doble cabo con puño doble para gemelos elegantes.</p>
+                <div class="selector-talla">
+                    <label>Talla:</label>
+                    <select id="talla-camisa"><option>S</option><option>M</option><option>L</option></select>
+                </div>
+                <button class="btn-tienda btn-pedido-comun" data-producto="Camisa Real">Hacer pedido</button>
+            </div>
+
+            <!-- PRODUCTO 3: LENTES -->
+            <div class="producto-card">
+                <div class="producto-imagen">👓</div>
+                <h2>Gafas de Carey Tortoise</h2>
+                <p class="precio">$480.00 USD</p>
+                <p class="descripcion">Montura de acetato pulida a mano con bisagras reforzadas de alta duración.</p>
+                <div class="selector-talla">
+                    <label>Talla:</label>
+                    <select id="talla-lentes"><option>Estándar</option><option>Ancha</option></select>
+                </div>
+                <button class="btn-tienda btn-pedido-comun" data-producto="Gafas de Carey">Hacer pedido</button>
+            </div>
+
+            <!-- PRODUCTO 4: ZAPATOS OXFORD (EL DETONADOR SECRETO) -->
+            <div class="producto-card HuevoDePascua">
+                <div class="producto-imagen">👞</div>
+                <h2>Zapatos Oxford (Brogueing Premium)</h2>
+                <p class="precio">$850.00 USD</p>
+                <p class="descripcion">Piel de ternera de primera calidad. Un clásico atemporal para el caballero moderno.</p>
+                <div class="selector-talla">
+                    <label>Talla:</label>
+                    <select id="talla-oxford">
+                        <option value="9">Talla 9</option>
+                        <option value="10">Talla 10</option>
+                        <option value="11">Talla 11</option>
+                        <option value="12">Talla 12</option>
+                    </select>
+                </div>
+                <button id="btn-comprar-oxford" class="btn-tienda">Hacer pedido</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- VENTANA POPUP: TRABA DE SEGURIDAD (CONFIRMACIÓN DE COMPRA) -->
+    <div id="modal-confirmacion" class="modal-overlay oculto central">
+        <div class="modal-box">
+            <h3>Confirmación de Pedido</h3>
+            <p id="modal-texto-pedido">¿Está seguro de que desea continuar con el pedido de este artículo de lujo?</p>
+            <div class="modal-botones">
+                <button id="btn-cancelar-pedido" class="btn-modal-secundario">Cancelar</button>
+                <button id="btn-confirmar-pedido" class="btn-modal-primario">Continuar con el pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA SIMULADA DE COBRO CIVIL (ERROR DE INVENTARIO) -->
+    <div id="cobro-seccion" class="pantalla oculto central">
+        <div class="cobro-box">
+            <div id="cobro-procesando">
+                <p class="mensaje-espera">Conectando con la pasarela de pago bancaria segura...</p>
+                <div class="spinner-civil"></div>
+            </div>
+            <div id="cobro-resultado" class="oculto">
+                <div class="icon-error">⚠️</div>
+                <h2>Pedido Rechazado</h2>
+                <p id="error-inventario-texto" class="msg-inventario">Lo sentimos, producto sin inventario disponible temporalmente en nuestros almacenes de Londres.</p>
+                <button id="btn-regresar-tienda" class="btn-tienda" style="margin-top:20px;">Volver al Catálogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: PANTALLA DE CARGA SECRETA (5 SEGUNDOS) -->
+    <div id="carga-seccion" class="pantalla oculto central">
+        <div class="loading-box">
+            <p class="mensaje-espera">Espere en la web, gracias por ser un consumidor leal...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 3: PORTAL DE ACCESO AL SERVIDOR PRIVADO -->
+    <div id="login-seccion" class="pantalla oculto central">
+        <div class="login-card">
+            <h2>SISTEMA CENTRAL DE INTELIGENCIA</h2>
+            <p class="alerta-seguridad">ACCESO RESTRINGIDO - SOLO AGENTES AUTORIZADOS</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="usuario">Código de Agente</label>
+                    <input type="text" id="usuario" placeholder="Ingrese terminal..." required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="password">Clave de Acceso</label>
+                    <input type="password" id="password" placeholder="••••••••••••" required>
+                </div>
+                <button type="submit" class="btn-login">Verificar Identidad</button>
+            </form>
+            <p id="error-mensaje" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 4: EL INNER SANCTUM (PANELES DE AGENTES) -->
+    <div id="dashboard-seccion" class="pantalla oculto">
+        <header class="dash-header">
+            <h2>SISTEMA CENTRAL DE INTELIGENCIA</h2>
+            <button id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+        </header>
+        <main class="dash-content">
+            <div class="welcome-box">
+                <h3 id="dash-agente-titulo">Bienvenido, Agente</h3>
+                <div id="dash-info-dinamica"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
